@@ -84,14 +84,12 @@ graph LR
 > **Note:** the threshold was picked on the same 90-claim test set (there is no separate validation set), and that test set has only 9 frauds, so the 66.7% recall is an optimistic estimate. In cross-validation at the default 0.50 threshold, LightGBM has the highest mean recall.
 
 ---
-
 ## 🔍 Key Findings & SHAP Explainability
 
 1. **Purchase Channel Risk**: `Purchased_from_Manufacturer` is the strongest SHAP feature and pushes predictions toward fraud, while dealer purchases push away from it. The raw data agrees: 27 of the 35 fraud claims come from products bought directly from the manufacturer (20.0% of those claims, against 3.6% for dealer and internet purchases).
 2. **Claim Value vs Effort**: a high claim value per minute of customer-care call (`Claim_Per_Call_Duration`, the 2nd strongest feature) and a high `Claim_Value` push predictions toward fraud.
 3. **Customer and Service Centre**: business customers (13.4% fraud vs 7.6% for personal) and claims handled by Service Centre 14 (the 4th strongest SHAP feature) lean toward fraud. In the raw data, centres 13 and 14 have the highest fraud rates (14.1% and 12.2%).
 4. **Threshold Impact**: In warranty fraud, a False Negative (missing fraud) is significantly more expensive than a False Positive (manual inspection). Lowering the threshold from 0.50 to **0.15** raises fraud capture from **22.2% to 66.7%** (2 → 6 of 9), at the cost of 18 false alarms instead of 9.
-
 ---
 
 ## 📂 Repository Structure
